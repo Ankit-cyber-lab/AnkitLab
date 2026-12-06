@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Anniversary, Ankita</title>
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@400;600&family=Dancing+Script:wght@700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+:root{--night:#1c0f1f;--wine:#3a1530;--rose:#ff5d7a;--gold:#f2c879;--cream:#fff6e6;--ink:#2b2250;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--wine),var(--night) 70%) fixed;color:var(--cream);font-family:'Hind Siliguri',sans-serif;min-height:100%}
+body.lock{overflow:hidden}
+.st{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);overflow:hidden}
+#balloons{position:absolute;inset:0;pointer-events:none}
+.b{position:absolute;bottom:-190px;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;box-shadow:inset -8px -10px 18px rgba(0,0,0,.2),inset 8px 8px 14px rgba(255,255,255,.35)}
+.b::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(255,255,255,.45)}
+.b::before{content:'';position:absolute;left:calc(50% - 4px);top:calc(100% - 3px);width:8px;height:8px;background:inherit;transform:rotate(45deg)}
+#title{text-align:center;font-family:'Dancing Script',cursive;font-size:clamp(50px,16vw,100px);line-height:1.05;position:relative;z-index:2;text-shadow:0 4px 30px rgba(255,93,122,.5)}
+#title .l{display:inline-block;opacity:0}
+#title .w2{color:var(--gold)}
+#names{margin-top:18px;font-size:22px;font-weight:600;opacity:0;position:relative;z-index:2;text-align:center}
+#s2{display:none;justify-content:space-between;padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+.cap{text-align:center}
+.cap h2{margin:0;font-size:clamp(20px,5.6vw,26px);font-weight:600;line-height:1.35}
+.cap p{margin:6px 0 0;opacity:.7;font-size:15px}
+.envwrap{--w:min(300px,78vw);--h:calc(var(--w)*.68)}
+.env{position:relative;width:var(--w);height:var(--h);perspective:900px}
+.env>div{position:absolute}
+.eback{inset:0;background:#d8566f;border-radius:6px}
+.ecard{left:7%;width:86%;top:10%;height:80%;background:var(--cream);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25);background-image:repeating-linear-gradient(transparent 0 13px,rgba(120,90,160,.25) 13px 14px);z-index:1}
+.efront{inset:0;background:#ee6b85;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:2}
+.eflap{left:0;top:0;width:100%;height:56%;background:#c9435e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3}
+#heart{left:calc(50% - 28px);top:calc(56% - 28px);width:56px;height:56px;z-index:5}
+#heart svg,.heartsvg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(255,93,122,.7))}
+.bowwrap{position:relative;width:220px;height:210px;cursor:pointer;margin-bottom:6px}
+.bowwrap svg{position:absolute;left:0;top:0}
+#arrow{position:absolute;left:100px;top:20px;width:20px;height:130px;z-index:6;overflow:visible}
+#shoot{margin-top:4px;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:12px 30px;font:600 18px 'Hind Siliguri',sans-serif;box-shadow:0 6px 20px rgba(255,93,122,.45)}
+.bottom{display:flex;flex-direction:column;align-items:center}
+.p{position:fixed;z-index:50;pointer-events:none;font-size:20px;margin:-10px 0 0 -10px}
+.ring{position:fixed;z-index:49;width:60px;height:60px;margin:-30px 0 0 -30px;border:3px solid var(--gold);border-radius:50%;pointer-events:none}
+#letter{display:none;padding:0 0 80px}
+.gift{width:min(560px,92vw);margin:80px auto 0;text-align:center}
+.gt{font:600 22px 'Hind Siliguri',sans-serif;margin:0 0 6px}
+.gs{margin:0 0 22px;opacity:.8;font-size:16px;transition:opacity .4s}
+.gbox{position:relative;width:240px;height:250px;margin:0 auto;cursor:pointer}
+.gb{position:absolute;left:20px;bottom:0;width:200px;height:150px;background:#d8566f;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.gb::after,.gl::after{content:'';position:absolute;left:calc(50% - 16px);top:0;bottom:0;width:32px;background:var(--gold)}
+.rb{position:absolute;top:62px;height:28px;width:50%;background:var(--gold);z-index:2;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.rbL{left:0}.rbR{right:0}
+.gl{position:absolute;left:10px;bottom:148px;width:220px;height:52px;background:#ee6b85;border-radius:8px;z-index:3;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.bowk{position:absolute;left:calc(50% - 32px);bottom:184px;font-size:60px;line-height:1;z-index:4}
+#scis{position:absolute;left:-26px;top:104px;z-index:6;font-size:48px;line-height:1}
+#scis span{display:block;transform-origin:70% 50%}
+#albumwrap{display:none;margin-top:34px}
+.alb{position:relative;width:min(430px,92vw);aspect-ratio:210/297;margin:0 auto;background:#fff6e6;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;touch-action:pan-y;color:var(--ink)}
+.alb .hd{position:absolute;top:10px;left:0;right:0;text-align:center;font:700 26px 'Dancing Script',cursive}
+.pg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:52px 16px 16px}
+.ph{position:relative;min-height:0;overflow:hidden;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);background:#e9dcc6}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:16px;font-size:17px}
+.ctl button{background:var(--rose);color:#fff;border:0;border-radius:99px;width:46px;height:46px;font-size:20px}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,5,12,.92);display:none;align-items:center;justify-content:center}
+#lb img{max-width:96vw;max-height:92vh;border-radius:4px}
+.scratch{position:relative;width:min(420px,92vw);height:200px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sreveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#6b2142,#3a1530);font:600 22px/1.55 'Atma','Hind Siliguri',sans-serif;color:var(--gold)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.paper{position:relative;margin:80px auto 0;width:min(560px,92vw);background-color:var(--cream);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:38px 20px 0 46px;background-image:repeating-linear-gradient(transparent 0 37px,rgba(120,90,160,.2) 37px 38px);color:var(--ink)}
+.paper::before{content:'';position:absolute;left:34px;top:0;bottom:0;border-left:1.5px solid rgba(255,93,122,.4)}
+#text{font-family:'Atma','Hind Siliguri',sans-serif;font-size:19px;line-height:38px}
+#text p{margin:0 0 38px}
+#text p.bd{font-weight:600}
+.w{display:inline-block;white-space:nowrap}
+.c{opacity:0;transition:opacity .18s}
+.c.on{opacity:1}
+#pen{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:5;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.3))}
+#hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;z-index:10;transition:opacity .4s;pointer-events:none}
+#hint span{display:inline-block;background:rgba(28,15,31,.85);border:1px solid rgba(242,200,121,.5);padding:8px 18px;border-radius:99px;font-size:15px}
+#hint.off{opacity:0}
+</style>
+</head>
+<body class="lock">
+
+<section class="st" id="s1">
+  <div id="balloons"></div>
+  <div id="title"></div>
+  <div id="names">Ankit ❤️ Ankita</div>
+</section>
+
+<section class="st" id="s2">
+  <div class="cap"><h2>Shoot to heart to open the letter</h2><p>ধনুকে ট্যাপ করো</p></div>
+  <div class="envwrap" id="envwrap">
+    <div class="env" id="env">
+      <div class="eback"></div>
+      <div class="ecard" id="ecard"></div>
+      <div class="efront"></div>
+      <div class="eflap" id="flap"></div>
+      <div id="heart"><svg viewBox="0 0 32 32"><path d="M16 29C5 20 2 14 2 9.5 2 5.6 5 3 8.6 3 11.700 3 14.500 4.800 16 7.500 17.500 4.800 20.300 3 23.400 3 27 3 30 5.600 30 9.500 30 14 27 20 16 29Z" fill="#ff5d7a" stroke="#fff" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="bowwrap" id="bow" role="button" aria-label="Shoot the arrow">
+      <svg width="220" height="210" viewBox="0 0 220 210">
+        <defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c879"/><stop offset="1" stop-color="#b9772e"/></linearGradient></defs>
+        <path d="M24 150C40 20 180 20 196 150" fill="none" stroke="url(#wood)" stroke-width="8" stroke-linecap="round"/>
+        <rect x="102" y="40" width="16" height="26" rx="6" fill="#ff5d7a"/>
+        <path id="string" d="M24 150L110 150L196 150" fill="none" stroke="#fff6e6" stroke-width="2"/>
+      </svg>
+      <svg id="arrow" viewBox="0 0 20 130" width="20" height="130">
+        <polygon points="10,0 19,24 10,18 1,24" fill="#f2c879"/>
+        <line x1="10" y1="18" x2="10" y2="128" stroke="#fff6e6" stroke-width="2.5"/>
+        <polygon points="10,104 1,126 10,118" fill="#ff5d7a"/><polygon points="10,104 19,126 10,118" fill="#ff5d7a"/>
+      </svg>
+    </div>
+    <button id="shoot">🏹 Shoot</button>
+  </div>
+</section>
+
+<main id="letter">
+  <div class="paper" id="paper">
+    <div id="text"></div>
+    <svg id="pen" width="34" height="34" viewBox="0 0 34 34"><path d="M2 32L6 22 24 4Q28 0 31 3 34 6 30 10L12 28Z" fill="#f2c879" stroke="#7a4b12" stroke-width="1.2"/><path d="M2 32L6 22 12 28Z" fill="#2b2250"/></svg>
+  </div>
+  <section class="gift" id="g1">
+    <p class="gt">Gift 1 🎁</p>
+    <p class="gs" id="g1hint">কাঁচিটায় ক্লিক করো ✂️</p>
+    <div class="gbox" id="gbox">
+      <div class="gb"><div class="rb rbL"></div><div class="rb rbR"></div></div>
+      <div class="gl" id="glid"></div>
+      <div class="bowk" id="bowk">🎀</div>
+      <div id="scis" role="button" aria-label="Cut the ribbon"><span>✂️</span></div>
+    </div>
+    <div id="albumwrap">
+      <div class="alb" id="alb"><div class="hd">Ankit ❤️ Ankita</div></div>
+      <div class="ctl"><button id="prev" aria-label="Previous">‹</button><span id="cnt">1 / 4</span><button id="next" aria-label="Next">›</button></div>
+    </div>
+  </section>
+  <section class="gift" id="g2">
+    <p class="gt">Gift 2 🎁</p>
+    <p class="gs">সোনালি মোড়কটা আঙুল দিয়ে ঘষো</p>
+    <div class="scratch" id="scr"><div class="sreveal" id="srev">selling er opor porda ta sorao tank er pas ta dekho</div><canvas id="cv"></canvas></div>
+  </section>
+</main>
+<div id="lb"><img alt=""></div>
+<div id="hint" class="off"><span>↓ নিচে স্ক্রল করো, চিঠি লেখা হবে</span></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const cols=['#ff5d7a','#f2c879','#ff8a5c','#c77dff','#ffb3c7','#7bdff2'];
+const L=[
+["**আমার প্রিয় বউ, আমার Ankita ❤️**","bd"],
+["আজ আমাদের একসঙ্গে পথচলার এক বছর পূর্ণ হলো। ভাবতে অবাক লাগে, একটা বছর কেটে গেল! কত কথা, কত হাসি, কত অভিমান, কত অপেক্ষা আর কত ভালোবাসা জমে আছে এই একটা বছরের মধ্যে।"],
+["জানি, আমাদের সম্পর্কটা অন্যদের মতো সহজ নয়। আমরা একে অপরের থেকে অনেক দূরে থাকি। ইচ্ছে হলেই তোমার কাছে ছুটে যেতে পারি না, মন খারাপ হলে তোমাকে জড়িয়ে ধরে বলতে পারি না যে, \"সব ঠিক হয়ে যাবে, আমি আছি।\" তোমার জন্মদিন, বিশেষ দিন কিংবা মন খারাপের মুহূর্তগুলোতে পাশে থাকার ইচ্ছেটা কতবার যে বুকের মধ্যে জমে থাকে, তা হয়তো তুমি পুরোপুরি বুঝতে পারবে না।"],
+["তবুও জানো, দূরত্ব কখনো তোমার প্রতি আমার ভালোবাসা কমাতে পারেনি। বরং প্রতিটা অপেক্ষা আমাকে বুঝিয়েছে, তোমাকে আমি কতটা নিজের করে চাই।"],
+["আমাদের এই ছোট্ট গোপন সংসারটা হয়তো এখনও পৃথিবীর কাছে অজানা। আমাদের বিয়ের কথা এখনও দুই পরিবারের কেউ জানে না। কিন্তু আমার কাছে তুমি শুধু ভালোবাসার মানুষ নও, তুমি আমার স্ত্রী, আমার জীবনসঙ্গী, আমার ভবিষ্যৎ আর আমার ঘর।"],
+["আমাদের একটা স্বপ্ন আছে, তাই না? আরও চার বছর পর যখন সবকিছু ঠিক হবে, যখন আমাদের পরিবার জানবে আমাদের ভালোবাসার গল্পটা, তখন আমরা সবার সামনে মাথা উঁচু করে দাঁড়াব। সেদিন আর লুকিয়ে নয়, সবার আশীর্বাদ নিয়ে, হাসি-আনন্দে, ধুমধাম করে আবারও বিয়ে করব। তোমাকে সবার সামনে আমার বউ বলে পরিচয় করিয়ে দেব। সেদিনের কথা ভাবলেই মনটা আনন্দে ভরে যায়।"],
+["আমি জানি, এই পথটা সবসময় সহজ হবে না। কখনও ভুল বোঝাবুঝি হবে, কখনও অভিমান হবে, কখনও দূরত্বটা অসহ্য লাগবে। কিন্তু আমি চাই, সবকিছুর মধ্যেও আমরা যেন একে অপরের হাতটা শক্ত করে ধরে রাখি।"],
+["শুভ প্রথম বিবাহবার্ষিকী, আমার বউ।","bd"],
+["তোমাকে আজও ঠিক সেইভাবেই ভালোবাসি, যেভাবে প্রথম ভালোবেসেছিলাম। আর আগামী দিনগুলোতে তোমাকে আরও বেশি ভালোবাসতে চাই।"],
+["আমার জীবনে আসার জন্য, আমার স্ত্রী হওয়ার জন্য, আমার স্বপ্নগুলোর অংশ হওয়ার জন্য তোমাকে অসংখ্য ধন্যবাদ।"],
+["চার বছর পরের সেই দিনটার অপেক্ষায় রইলাম, যেদিন তোমাকে আর দূর থেকে নয়, নিজের পাশে নিয়ে সারাজীবন কাটানোর প্রতিশ্রুতিটা সবার সামনে দিতে পারব।"],
+["ভালোবাসি তোমাকে, আমার Ankita। আজ, আগামীকাল, আর আমাদের সারাজীবন।","bd"],
+["তোমার পাগলু বর,"],
+["Ankit ❤️","bd"]
+];
+
+/* ---------- Stage 1: balloons + title ---------- */
+const B=$('#balloons');
+for(let i=0;i<24;i++){
+  const o=document.createElement('div'),s=44+Math.random()*40,d=5200+Math.random()*3500,sw=18+Math.random()*22;
+  o.className='b';
+  o.style.cssText=`left:${Math.random()*90}%;width:${s}px;height:${s*1.25}px;background:${cols[i%6]}`;
+  B.appendChild(o);
+  anime({targets:o,
+    translateY:[{value:-(innerHeight+330),duration:d,easing:'easeInOutSine'}],
+    translateX:[{value:-sw,duration:d/4},{value:sw,duration:d/4},{value:-sw,duration:d/4},{value:0,duration:d/4}],
+    delay:Math.random()*1800});
+}
+const T=$('#title');
+['Happy','Anniversary'].forEach((w,i)=>{
+  const r=document.createElement('div'); if(i)r.className='w2';
+  [...w].forEach(ch=>{const s=document.createElement('span');s.className='l';s.textContent=ch;r.appendChild(s)});
+  T.appendChild(r);
+});
+anime.timeline()
+ .add({targets:'#title .l',opacity:[0,1],translateY:[90,0],rotate:[-30,0],scale:[0,1],delay:anime.stagger(60,{start:1300}),duration:1300,easing:'easeOutElastic(1,.6)'})
+ .add({targets:'#names',opacity:[0,1],translateY:[20,0],duration:700,easing:'easeOutQuad'},'-=500')
+ .add({targets:'#names',scale:[1,1.08],duration:450,direction:'alternate',loop:3,easing:'easeInOutSine'});
+setTimeout(()=>{
+  anime({targets:'#s1',opacity:0,duration:700,easing:'linear',complete:()=>{$('#s1').style.display='none';stage2()}});
+},7200);
+
+/* ---------- Stage 2: bow, heart, envelope ---------- */
+let busy=false,floatA,pulseA;
+function stage2(){
+  const s=$('#s2');s.style.display='flex';
+  anime({targets:s,opacity:[0,1],duration:500,easing:'linear'});
+  anime({targets:'#envwrap',translateY:[-120,0],opacity:[0,1],duration:1000,easing:'easeOutBounce'});
+  anime({targets:'.bottom',translateY:[90,0],opacity:[0,1],duration:800,delay:300,easing:'easeOutBack'});
+  floatA=anime({targets:'#envwrap',translateY:[0,-8],direction:'alternate',loop:true,duration:1400,delay:1100,easing:'easeInOutSine'});
+  pulseA=anime({targets:'#heart',scale:[1,1.18],direction:'alternate',loop:true,duration:520,easing:'easeInOutSine'});
+  anime({targets:'#shoot',scale:[1,1.07],direction:'alternate',loop:true,duration:700,easing:'easeInOutSine'});
+}
+const st=$('#string'),ar=$('#arrow'),o={y:150};
+const setStr=()=>{st.setAttribute('d',`M24 150L110 ${o.y}L196 150`);ar.style.transform=`translateY(${o.y-150}px)`};
+function shoot(){
+  if(busy)return;busy=true;
+  floatA.pause();anime.remove('#shoot');$('#shoot').style.opacity=.4;
+  anime({targets:o,y:194,duration:750,easing:'easeOutQuad',update:setStr,complete:release});
+}
+function release(){
+  const hr=$('#heart').getBoundingClientRect(),a=ar.getBoundingClientRect();
+  const dy=hr.top+hr.height/2-a.top,dx=hr.left+hr.width/2-(a.left+a.width/2);
+  anime({targets:o,y:150,duration:600,easing:'easeOutElastic(1,.35)',update:setStr});
+  anime({targets:ar,translateY:[44,44+dy],translateX:[0,dx],duration:380,easing:'easeInQuad',complete:pop});
+}
+function pop(){
+  const hr=$('#heart').getBoundingClientRect(),x=hr.left+hr.width/2,y=hr.top+hr.height/2;
+  pulseA.pause();
+  anime({targets:'#heart',scale:[1,1.7,0],opacity:[1,1,0],duration:520,easing:'easeInOutQuad'});
+  const r=document.createElement('div');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);
+  anime({targets:r,scale:[0.3,4],opacity:[.9,0],duration:800,easing:'easeOutCubic',complete:()=>r.remove()});
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='p';p.textContent=['❤','✦','♥','✿'][i%4];
+    p.style.cssText=`left:${x}px;top:${y}px;color:${cols[i%6]}`;document.body.appendChild(p);
+    const an=Math.random()*6.283,d=70+Math.random()*140;
+    anime({targets:p,translateX:Math.cos(an)*d,translateY:Math.sin(an)*d+30,scale:[.5+Math.random(),0],rotate:Math.random()*360,opacity:[1,0],duration:900+Math.random()*600,easing:'easeOutCubic',complete:()=>p.remove()});
+  }
+  anime({targets:'#env',translateX:[-7,7,-5,5,0],duration:450,easing:'linear'});
+  setTimeout(openEnv,450);
+}
+function openEnv(){
+  const h=$('#env').offsetHeight;
+  setTimeout(()=>$('#flap').style.zIndex=0,330);
+  anime({targets:'#flap',rotateX:[0,180],duration:700,easing:'easeInOutCubic'});
+  anime({targets:'#ecard',translateY:[0,-h*.6],delay:550,duration:800,easing:'easeOutBack'});
+  anime({targets:'.bottom',opacity:0,translateY:60,duration:600});
+  setTimeout(()=>anime({targets:'#s2',opacity:0,duration:600,easing:'linear',complete:()=>{$('#s2').style.display='none';showLetter()}}),2000);
+}
+$('#bow').addEventListener('click',shoot);$('#shoot').addEventListener('click',shoot);
+
+/* ---------- Stage 3: letter written by scroll ---------- */
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;
+const gr=t=>seg?[...seg.segment(t)].map(x=>x.segment):Array.from(t);
+const chars=[],TX=$('#text');
+L.forEach(([t,c])=>{
+  const p=document.createElement('p');if(c)p.className=c;
+  t.replace(/\*\*/g,'').split(' ').forEach((w,i,a)=>{
+    const ws=document.createElement('span');ws.className='w';
+    gr(w).forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;ws.appendChild(s);chars.push(s)});
+    p.appendChild(ws);if(i<a.length-1)p.appendChild(document.createTextNode(' '));
+  });
+  TX.appendChild(p);
+});
+let tops=[],active=false,cur=0,shown=0,hi=0;
+const pen=$('#pen'),paper=$('#paper'),hint=$('#hint');
+function measure(){const sy=scrollY;tops=chars.map(c=>c.getBoundingClientRect().top+sy)}
+function showLetter(){
+  document.body.classList.remove('lock');
+  $('#letter').style.display='block';scrollTo(0,0);
+  anime({targets:paper,translateY:[140,0],opacity:[0,1],duration:1000,easing:'easeOutCubic',complete:()=>{
+    paper.style.transform='none';measure();initScratch();active=true;hint.classList.remove('off');requestAnimationFrame(tick);
+    if(document.fonts)document.fonts.ready.then(measure);
+  }});
+}
+addEventListener('resize',()=>{if(active)measure()});
+function tick(t){
+  if(!active)return;
+  const H=innerHeight,sy=scrollY,max=document.documentElement.scrollHeight-H,n=chars.length;
+  if(sy>30)hint.classList.add('off');else hint.classList.remove('off');
+  let tgt=0;
+  const lim=sy+Math.min(sy,H*.7);while(tgt<n&&tops[tgt]<=lim)tgt++;
+  hi=Math.max(hi,tgt);tgt=hi;
+  const d=tgt-cur;
+  if(d)cur+=Math.sign(d)*Math.min(Math.abs(d),Math.max(.8,Math.abs(d)*.12));
+  const ci=Math.floor(cur+.001);
+  while(shown<ci)chars[shown++].classList.add('on');
+  while(shown>ci)chars[--shown].classList.remove('on');
+  if(ci>0){
+    const r=chars[ci-1].getBoundingClientRect(),pr=paper.getBoundingClientRect();
+    const wob=d?Math.sin(t/55)*2.2:0;
+    pen.style.transform=`translate(${r.right-pr.left-2+wob}px,${r.bottom-pr.top-30+Math.cos(t/40)*(d?2:0)}px)`;
+    pen.style.opacity=ci<n?1:0;
+  }else pen.style.opacity=0;
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Gifts ---------- */
+const IDS=['11KahN6VDwmbtHXE11HuelymewXjBc78c','18oXrmKfV29psMQet5mnA3kicAreAVMiR','1BQGfuSDPdU9FCkvVioF03-ewcMbSch2E','1D2tmMoeZy7eNXv5sJxuf52YIAO9M3OfQ','1ET67bug6sUGyFadnFK-HQepXyepzwdap','1EnvdtTmETL3GsJV1GGg7w3xgFlbn12-7','1GEeM_f5rvb8N4VT2vv_k0Ih7lSSdNwhq','1HyxU77wU6SgvzIZA6m_Khzm4r_jOtD-r','1eC9W7Car92zKZrA1vIoE8_qDFJUrdTtn','1ekpLlCUyb7d_VNhCAakYlxxJBkcObtb0','1gSIfQmSZLuAGOV9tTubSCid1ea6WBK3O','1lo9y529rPuzRr9W_JPdAXWib95DPAGW6','1rFnUSt_33S6uqfZqr77vAn9rg9YA4Rks','1u6LFL1tV5qhBxTDJL9VekLVN1DpaDwk3','1y4eYn6zSsGIPsl8-fpdf0TF9cGCN2U0X','1zyUADjgQJRTorHZlXZZIsPull0P-rJL5'];
+const dl=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+function burstAt(x,y,n){
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div');p.className='p';p.textContent=['❤','✦','♥','✿'][i%4];
+    p.style.cssText=`left:${x}px;top:${y}px;color:${cols[i%6]}`;document.body.appendChild(p);
+    const an=Math.random()*6.283,d=70+Math.random()*150;
+    anime({targets:p,translateX:Math.cos(an)*d,translateY:Math.sin(an)*d+30,scale:[.5+Math.random(),0],rotate:Math.random()*360,opacity:[1,0],duration:900+Math.random()*600,easing:'easeOutCubic',complete:()=>p.remove()});
+  }
+}
+/* album: 16 photos, 4 per A4 page */
+const ALB=$('#alb'),pgs=[],cnt=$('#cnt');let pi=0;
+for(let p=0;p<4;p++){
+  const d=document.createElement('div');d.className='pg';d.style.opacity=p?0:1;d.style.pointerEvents=p?'none':'auto';
+  IDS.slice(p*4,p*4+4).forEach((id,k)=>{
+    const ph=document.createElement('div');ph.className='ph';ph.style.transform=`rotate(${k%2?1.1:-1.1}deg)`;
+    const im=new Image();im.loading='lazy';im.alt='';im.referrerPolicy='no-referrer';im.src=dl(id,800);
+    im.onclick=()=>{const lb=$('#lb');lb.firstElementChild.src=dl(id,1600);lb.style.display='flex'};
+    ph.appendChild(im);d.appendChild(ph);
+  });
+  ALB.appendChild(d);pgs.push(d);
+}
+$('#lb').onclick=e=>e.currentTarget.style.display='none';
+function go(n){
+  if(n<0||n>=pgs.length||n===pi)return;
+  const dir=n>pi?1:-1,a=pgs[pi],b=pgs[n];pi=n;
+  a.style.pointerEvents='none';b.style.pointerEvents='auto';
+  anime({targets:a,translateX:-60*dir,opacity:0,duration:350,easing:'easeInQuad'});
+  anime({targets:b,translateX:[60*dir,0],opacity:[0,1],duration:450,easing:'easeOutCubic'});
+  cnt.textContent=`${n+1} / ${pgs.length}`;
+}
+$('#prev').onclick=()=>go(pi-1);$('#next').onclick=()=>go(pi+1);
+let sx=0;
+ALB.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+ALB.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(pi+(dx<0?1:-1))});
+/* gift 1: cut the ribbon */
+anime({targets:'#scis span',rotate:[-12,12],direction:'alternate',loop:true,duration:420,easing:'easeInOutSine'});
+let cutDone=false;
+function cutRibbon(){
+  if(cutDone)return;cutDone=true;
+  $('#g1hint').style.opacity=0;anime.remove('#scis span');
+  anime({targets:'#scis span',rotate:0,scaleY:[1,.45],direction:'alternate',loop:10,duration:90,easing:'linear'});
+  anime({targets:'#scis',translateX:[0,270],duration:900,easing:'linear',complete:()=>{
+    anime({targets:'#scis',opacity:0,duration:300});
+    anime({targets:'.rbL',translateX:-40,translateY:50,rotate:-18,opacity:0,duration:700,easing:'easeInQuad'});
+    anime({targets:'.rbR',translateX:40,translateY:50,rotate:18,opacity:0,duration:700,easing:'easeInQuad'});
+    anime({targets:'#bowk',translateY:-90,rotate:40,opacity:0,duration:800,easing:'easeOutCubic'});
+    anime({targets:'#glid',translateY:-80,translateX:-40,rotate:-16,duration:800,delay:200,easing:'easeOutBack'});
+    const r=$('#gbox').getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,30);
+    const w=$('#albumwrap');w.style.display='block';
+    anime({targets:w,opacity:[0,1],translateY:[60,0],duration:900,delay:500,easing:'easeOutCubic'});
+    setTimeout(()=>w.scrollIntoView({behavior:'smooth',block:'center'}),700);
+  }});
+}
+$('#scis').addEventListener('click',cutRibbon);$('#gbox').addEventListener('click',cutRibbon);
+/* gift 2: golden scratch wrapper */
+let scrInit=false;
+function initScratch(){
+  if(scrInit)return;scrInit=true;
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+    const cv=$('#cv'),box=$('#scr'),dpr=Math.min(devicePixelRatio||1,2),w=box.clientWidth,h=box.clientHeight;
+    cv.width=w*dpr;cv.height=h*dpr;
+    const c=cv.getContext('2d',{willReadFrequently:true});c.scale(dpr,dpr);
+    const g=c.createLinearGradient(0,0,w,h);
+    [[0,'#f7d77a'],[.3,'#b8862b'],[.55,'#ffe9a3'],[.8,'#c99532'],[1,'#f2c879']].forEach(a=>g.addColorStop(a[0],a[1]));
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let i=0;i<220;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.55})`;c.fillRect(Math.random()*w,Math.random()*h,2,2)}
+    c.fillStyle='rgba(255,246,230,.28)';c.fillRect(w/2-14,0,28,h);c.fillRect(0,h/2-14,w,28);
+    c.fillStyle='#5b3a06';c.textAlign='center';c.font="600 26px 'Hind Siliguri',sans-serif";
+    c.fillText('এখানে ঘষো 👆',w/2,h/2+9);
+    c.globalCompositeOperation='destination-out';c.lineWidth=54;c.lineCap='round';c.lineJoin='round';
+    let down=false,lx=0,ly=0,n=0,done=false;
+    const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    const stroke=e=>{const[x,y]=pos(e);c.beginPath();c.moveTo(lx,ly);c.lineTo(x+.01,y);c.stroke();lx=x;ly=y;if(++n%6===0)check()};
+    function check(){
+      if(done)return;
+      const d=c.getImageData(0,0,cv.width,cv.height).data;let t=0,k=0;
+      for(let i=3;i<d.length;i+=80){t++;if(!d[i])k++}
+      if(k/t>.5){
+        done=true;cv.style.pointerEvents='none';
+        anime({targets:cv,opacity:0,duration:700,easing:'linear'});
+        anime({targets:'#srev',scale:[.9,1],duration:900,easing:'easeOutElastic(1,.6)'});
+        const r=box.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,30);
+      }
+    }
+    cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);[lx,ly]=pos(e);stroke(e)});
+    cv.addEventListener('pointermove',e=>{if(down)stroke(e)});
+    ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>{down=false;check()}));
+  });
+}
+</script>
+</body>
+</html>
