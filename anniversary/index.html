@@ -56,16 +56,38 @@ body.lock{overflow:hidden}
 #scis span{display:block;transform-origin:70% 50%}
 #albumwrap{display:none;margin-top:34px}
 .alb{position:relative;width:min(430px,92vw);aspect-ratio:210/297;margin:0 auto;background:#fff6e6;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;touch-action:pan-y;color:var(--ink)}
-.alb .hd{position:absolute;top:10px;left:0;right:0;text-align:center;font:700 26px 'Dancing Script',cursive}
-.pg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:52px 16px 16px}
-.ph{position:relative;min-height:0;overflow:hidden;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);background:#e9dcc6}
+.pg{position:absolute;inset:0;container-type:size;background:#fff6e6;display:flex;flex-direction:column;padding:5cqw 7cqw 4cqw}
+.pg:not(:first-child)::before{content:'';position:absolute;inset:3cqw;border:.35cqw solid rgba(201,67,94,.4);border-radius:1cqw;pointer-events:none}
+.hd{text-align:center;font:700 7.5cqw/1.1 'Dancing Script',cursive;color:#c9435e}
+.gr{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4.5cqw;margin-top:2.5cqw}
+.ph{margin:0;min-height:0;display:flex;flex-direction:column;background:#fff;padding:2.2cqw 2.2cqw 0;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.28)}
+.ph:nth-child(odd){transform:rotate(-1deg)}.ph:nth-child(even){transform:rotate(1deg)}
+.ph .im{position:relative;flex:1;min-height:0;background:#e9dcc6;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ph figcaption{font:400 3.6cqw/1.35 'Atma','Hind Siliguri',sans-serif;text-align:center;padding:1.8cqw .6cqw 2.2cqw;color:var(--ink)}
+.ft{text-align:center;font-size:3cqw;opacity:.55;margin-top:2cqw}
+.cvr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#ff5d7a,#c9435e 55%,#3a1530);color:#fff6e6;text-align:center}
+.cvr .cs{font-size:14cqw}.cvr h3{margin:3cqw 0;font:700 17cqw/1 'Dancing Script',cursive}
+.cvr p{margin:1cqw 0;font:600 5.5cqw 'Atma','Hind Siliguri',sans-serif}.cvr .nm{margin-top:9cqw;font:700 10cqw 'Dancing Script',cursive}
+#prt{display:block;margin:16px auto 0;background:var(--gold);color:#3a1530;border:0;border-radius:99px;padding:12px 26px;font:600 17px 'Hind Siliguri',sans-serif}
+@page{size:A4;margin:0}
+@media print{
+html,body{background:#fff!important;padding:0!important}
+.st,#hint,#lb,.paper,#g2,#g1 .gt,#g1 .gs,.gbox,.ctl,#prt,.p,.ring{display:none!important}
+#letter,#g1,#albumwrap{display:block!important;margin:0!important;padding:0!important;width:auto!important;opacity:1!important;transform:none!important}
+.alb{width:210mm;height:auto;aspect-ratio:auto;box-shadow:none;border-radius:0;overflow:visible}
+.pg{position:relative!important;width:210mm;height:297mm;opacity:1!important;transform:none!important;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 .ctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:16px;font-size:17px}
 .ctl button{background:var(--rose);color:#fff;border:0;border-radius:99px;width:46px;height:46px;font-size:20px}
 #lb{position:fixed;inset:0;z-index:100;background:rgba(10,5,12,.92);display:none;align-items:center;justify-content:center}
 #lb img{max-width:96vw;max-height:92vh;border-radius:4px}
 .scratch{position:relative;width:min(420px,92vw);height:200px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .sreveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#6b2142,#3a1530);font:600 22px/1.55 'Atma','Hind Siliguri',sans-serif;color:var(--gold)}
+#ans{display:none;flex-direction:column;gap:12px;width:min(420px,92vw);margin:22px auto 0}
+#ans a{display:block;padding:14px 18px;border-radius:99px;font:600 18px 'Hind Siliguri',sans-serif;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#ans .yes{background:#25a85a}#ans .no{background:var(--rose)}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .paper{position:relative;margin:80px auto 0;width:min(560px,92vw);background-color:var(--cream);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:38px 20px 0 46px;background-image:repeating-linear-gradient(transparent 0 37px,rgba(120,90,160,.2) 37px 38px);color:var(--ink)}
 .paper::before{content:'';position:absolute;left:34px;top:0;bottom:0;border-left:1.5px solid rgba(255,93,122,.4)}
@@ -133,14 +155,19 @@ body.lock{overflow:hidden}
       <div id="scis" role="button" aria-label="Cut the ribbon"><span>✂️</span></div>
     </div>
     <div id="albumwrap">
-      <div class="alb" id="alb"><div class="hd">Ankit ❤️ Ankita</div></div>
-      <div class="ctl"><button id="prev" aria-label="Previous">‹</button><span id="cnt">1 / 4</span><button id="next" aria-label="Next">›</button></div>
+      <div class="alb" id="alb"></div>
+      <div class="ctl"><button id="prev" aria-label="Previous">‹</button><span id="cnt"></span><button id="next" aria-label="Next">›</button></div>
+      <button id="prt">🖨️ Print album (A4)</button>
     </div>
   </section>
   <section class="gift" id="g2">
     <p class="gt">Gift 2 🎁</p>
     <p class="gs">সোনালি মোড়কটা আঙুল দিয়ে ঘষো</p>
     <div class="scratch" id="scr"><div class="sreveal" id="srev">selling er opor porda ta sorao tank er pas ta dekho</div><canvas id="cv"></canvas></div>
+    <div id="ans">
+      <a class="yes" id="yes" target="_blank" rel="noopener">হ্যাঁ, আমি gift পেয়েছি 💚</a>
+      <a class="no" id="no" target="_blank" rel="noopener">না, আমি পাইনি 🥺</a>
+    </div>
   </section>
 </main>
 <div id="lb"><img alt=""></div>
@@ -298,18 +325,26 @@ function burstAt(x,y,n){
     anime({targets:p,translateX:Math.cos(an)*d,translateY:Math.sin(an)*d+30,scale:[.5+Math.random(),0],rotate:Math.random()*360,opacity:[1,0],duration:900+Math.random()*600,easing:'easeOutCubic',complete:()=>p.remove()});
   }
 }
-/* album: 16 photos, 4 per A4 page */
+/* album: cover + 4 A4 pages, 4 photos each, one Bengali caption per photo (edit CAP to change) */
+const CAP=['আমাদের গল্পের শুরুটা এভাবেই ❤️','তোমার হাসিতেই আমার সব ভালো লাগা','তুমি পাশে থাকলে দিনটা সুন্দর হয়ে যায়','এই মুহূর্তটা আমার হৃদয়ে গাঁথা আছে','দূরে থেকেও তুমি সবসময় আমার কাছে','তোমার চোখে আমি আমার পৃথিবী খুঁজে পাই','একসঙ্গে কাটানো প্রতিটা ক্ষণ অমূল্য','তুমি আমার সবচেয়ে সুন্দর অভ্যেস','ভালোবাসা মানেই তুমি, আর শুধু তুমি','তোমার সঙ্গে হাসিগুলো আরও মিষ্টি লাগে','এই স্মৃতিটুকু আমার খুব প্রিয়','তুমি আমার মন খারাপের ওষুধ','সব অপেক্ষা সার্থক তোমার জন্য','আমার ঘর, আমার শান্তি, আমার তুমি','আরও হাজারটা স্মৃতি গড়ব আমরা একসঙ্গে','সারাজীবনের জন্য শুধু তোমার, আমার Ankita ❤️'];
 const ALB=$('#alb'),pgs=[],cnt=$('#cnt');let pi=0;
+const mk=h=>{const d=document.createElement('div');d.className='pg';d.innerHTML=h;return d};
+pgs.push(mk('<div class="cvr"><div class="cs">❤️</div><h3>Our First Year</h3><p>আমাদের প্রথম বছর</p><p class="nm">Ankit ❤️ Ankita</p></div>'));
 for(let p=0;p<4;p++){
-  const d=document.createElement('div');d.className='pg';d.style.opacity=p?0:1;d.style.pointerEvents=p?'none':'auto';
+  const d=mk(`<div class="hd">Ankit ❤️ Ankita</div><div class="gr"></div><div class="ft">${p+2}</div>`),gr=d.querySelector('.gr');
   IDS.slice(p*4,p*4+4).forEach((id,k)=>{
-    const ph=document.createElement('div');ph.className='ph';ph.style.transform=`rotate(${k%2?1.1:-1.1}deg)`;
-    const im=new Image();im.loading='lazy';im.alt='';im.referrerPolicy='no-referrer';im.src=dl(id,800);
+    const f=document.createElement('figure');f.className='ph';
+    const w=document.createElement('div');w.className='im';
+    const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.src=dl(id,800);
     im.onclick=()=>{const lb=$('#lb');lb.firstElementChild.src=dl(id,1600);lb.style.display='flex'};
-    ph.appendChild(im);d.appendChild(ph);
+    w.appendChild(im);f.appendChild(w);
+    const c=document.createElement('figcaption');c.textContent=CAP[p*4+k];f.appendChild(c);gr.appendChild(f);
   });
-  ALB.appendChild(d);pgs.push(d);
+  pgs.push(d);
 }
+pgs.forEach((d,i)=>{d.style.opacity=i?0:1;d.style.pointerEvents=i?'none':'auto';ALB.appendChild(d)});
+cnt.textContent=`1 / ${pgs.length}`;
+$('#prt').onclick=()=>window.print();
 $('#lb').onclick=e=>e.currentTarget.style.display='none';
 function go(n){
   if(n<0||n>=pgs.length||n===pi)return;
@@ -344,6 +379,9 @@ function cutRibbon(){
 }
 $('#scis').addEventListener('click',cutRibbon);$('#gbox').addEventListener('click',cutRibbon);
 /* gift 2: golden scratch wrapper */
+const WA='919477601536';
+$('#yes').href=`https://wa.me/${WA}?text=${encodeURIComponent('ha ami gift peyechi love you')}`;
+$('#no').href=`https://wa.me/${WA}?text=${encodeURIComponent('na paini dekhao kothaiu ache pic dao')}`;
 let scrInit=false;
 function initScratch(){
   if(scrInit)return;scrInit=true;
@@ -371,6 +409,9 @@ function initScratch(){
         anime({targets:cv,opacity:0,duration:700,easing:'linear'});
         anime({targets:'#srev',scale:[.9,1],duration:900,easing:'easeOutElastic(1,.6)'});
         const r=box.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,30);
+        const A=$('#ans');A.style.display='flex';
+        anime({targets:A,opacity:[0,1],translateY:[30,0],duration:800,delay:500,easing:'easeOutCubic'});
+        setTimeout(()=>A.scrollIntoView({behavior:'smooth',block:'center'}),900);
       }
     }
     cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);[lx,ly]=pos(e);stroke(e)});
